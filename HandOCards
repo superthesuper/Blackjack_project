@@ -1,0 +1,56 @@
+import java.util.*;
+public class HandOCards 
+{
+    private static final int HEARTS=0;
+    private static final int DIAMONDS=1;
+    private static final int SPADES=2;
+    private static final int CLUBS=3;
+    private static final int JACK=11;
+    private static final int QUEEN=12;
+    private static final int KING=13;
+    private static final int ACE=14;
+    private ArrayList<CardCreator> card= new ArrayList<CardCreator>();
+    public void Cardadd(CardCreator c)
+    {
+        card.add(c);
+    }
+    public int getValue()
+    {
+        int sum=0;
+        int aceCount=0;
+        for(CardCreator c:card)
+        {
+            sum+=c.getCardValue();
+            if(c.getcardRank()== ACE)
+            {
+                aceCount++;
+            }
+        }
+        
+        return sum;
+    }
+    public boolean isBlackJack()
+    {
+        return getValue()==21&& card.size()==2;
+    }
+    public boolean busted()
+    {
+        return getValue()>21;
+    }
+    public boolean fiveCardsCharles()
+    {
+        return card.size()==5;
+    }
+    public String toString()
+    {
+        String result = "";
+
+        for(CardCreator c : card)
+        {
+            result += c + " ";
+        }   
+
+        result += "(" + getValue() + ")";
+        return result;
+    }
+}
