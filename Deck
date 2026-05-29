@@ -1,0 +1,56 @@
+import java.util.*;
+import java.util.Random;
+public class Deck
+{
+    private static final int HEARTS=0;
+    private static final int DIAMONDS=1;
+    private static final int SPADES=2;
+    private static final int CLUBS=3;
+    private static final int JACK=11;
+    private static final int QUEEN=12;
+    private static final int KING=13;
+    private static final int ACE=14;
+    private ArrayList<CardCreator> deckOCards = new ArrayList<CardCreator>();
+    public Deck()
+    {
+        for(int rank=2;rank<= ACE;rank++)
+        {
+            for(int suit=HEARTS;suit<= CLUBS;suit++)
+            {
+                CardCreator card1=new CardCreator(rank,suit);
+                deckOCards.add(card1);
+                
+            }
+        }
+    }
+    public ArrayList<CardCreator> getCards()
+    {
+        return deckOCards;
+    }
+    
+    public CardCreator deal()
+    {
+        return deckOCards.remove(0);
+    }
+    public void shuffle()
+    {
+        Random rand = new Random();
+        for(int i=0;i<deckOCards.size();i++)
+        {
+            int randomIndex=rand.nextInt(deckOCards.size());
+            CardCreator x=deckOCards.get(i);
+            CardCreator y=deckOCards.get(randomIndex);
+            
+            deckOCards.set(i,y);
+            deckOCards.set(randomIndex,x);
+        }
+    }
+    public void print()
+    {
+        for(CardCreator card1 : deckOCards)
+        {
+            System.out.println(card1);
+        }
+    }
+        
+}
