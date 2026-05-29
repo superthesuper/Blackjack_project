@@ -1,0 +1,66 @@
+public class CardCreator {
+        private static final int HEARTS=0;
+        private static final int DIAMONDS=1;
+        private static final int SPADES=2;
+        private static final int CLUBS=3;
+        
+        private static final int JACK=11;
+        private static final int QUEEN=12;
+        private static final int KING=13;
+        private static final int ACE=14;
+        
+        private int card_rank;
+        private int suitOfCard;
+        private int card_value;
+        private String[] allranks={"2","3","4","5","6","7","8","9","10","J","Q","K","A"};
+        private String[] allsuits={"H","D","S","C"};
+        
+        public CardCreator(int r, int s)
+        {
+                card_rank=r;
+                suitOfCard=s;
+        }
+        public int getcardRank()
+        {
+            return card_rank;
+        }
+        public int getSuitOfCard()
+        {
+            return suitOfCard;
+        }
+        public int getCardValue()
+        {
+            int card_value=card_rank;
+            if(card_rank>10)
+            {
+                card_value=10;
+            }
+            if(card_rank==ACE)
+            {
+                card_value=11;
+            }
+            return card_value;
+        }
+        public String rankAsString(int r)
+        {
+            return allranks[r - 2];
+        }
+        public String suitAsString(int s)
+        {
+            return allsuits[s];
+        }
+        public String getSuitAsA_String()
+        {
+            return suitAsString(suitOfCard);
+        }
+        public String getRankAsA_String()
+        {
+            return rankAsString(card_rank);
+        }
+        public String toString()
+        {
+            String rankString = rankAsString(card_rank);
+            String suitString = suitAsString(suitOfCard);
+            return rankString + suitString;
+        }
+}
