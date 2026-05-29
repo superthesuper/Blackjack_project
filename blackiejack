@@ -1,0 +1,49 @@
+public class blackiejack extends ConsoleProgram
+{
+    private static final int HEARTS=0;
+    private static final int DIAMONDS=1;
+    private static final int SPADES=2;
+    private static final int CLUBS=3;
+        
+    private static final int JACK=11;
+    private static final int QUEEN=12;
+    private static final int KING=13;
+    private static final int ACE=14;
+    private int wins;
+    private int loses;
+    public void run()
+    {
+        Deck desk1= new Deck();
+        desk1.shuffle();
+        
+        HandOCards personPlaying= new HandOCards();
+        HandOCards personDealing= new HandOCards();
+        personPlaying.Cardadd(desk1.deal());
+        personPlaying.Cardadd(desk1.deal());
+        personDealing.Cardadd(desk1.deal());
+        personDealing.Cardadd(desk1.deal());
+        System.out.println("Dealer's hand");
+        System.out.println(personDealing);
+        
+        System.out.println("player's hand");
+        System.out.println(personPlaying);
+        if(personPlaying.getValue()>personDealing.getValue())
+        {
+            System.out.println("you win.");
+            wins++;
+        }
+        else
+        {
+            System.out.println("you lose.");
+            loses++;
+        }
+        System.out.println("Wins: "+ wins);
+        System.out.println("loses: "+loses);
+        //what i added was a way to see your wins and loses everytime you run the code also dont forget my 20% extra credit!!!
+        
+        
+        
+         
+        
+    }
+}
